@@ -55,7 +55,7 @@ final class PrivilegeCheckinStatus {
     }
 
     private static volatile Snapshot cached;
-    private static final OkHttpClient CLIENT=new OkHttpClient.Builder()
+    private static final OkHttpClient CLIENT=HttpRuntime.newClientBuilder()
         .connectTimeout(10,TimeUnit.SECONDS)
         .readTimeout(10,TimeUnit.SECONDS)
         .callTimeout(12,TimeUnit.SECONDS)

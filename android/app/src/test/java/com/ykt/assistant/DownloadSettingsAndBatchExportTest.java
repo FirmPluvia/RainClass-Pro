@@ -234,7 +234,7 @@ public class DownloadSettingsAndBatchExportTest {
             assertNotNull(input);
             assertEquals("雨课堂课件",input.getText().toString());
             input.setText("雨课堂课件/高数");
-            click(panel,"保存默认子目录");
+            click(panel,"保存");
             assertEquals("Download/雨课堂课件/高数",DownloadSettings.displayPath(appPrefs));
 
             click(panel,"恢复默认设置");

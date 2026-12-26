@@ -43,6 +43,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     private static final int GREEN=UiKit.GREEN,INK=UiKit.INK,MUTED=UiKit.MUTED,BG=UiKit.BG,LINE=UiKit.LINE,PALE=UiKit.PALE,WHITE=UiKit.WHITE;
     private static final String PROJECT_URL="https://github.com/FirmPluvia/ykt_assistant";
+    private static final String QQ_GROUP_NUMBER="1141613892";
     private static final int ATTENDANCE_WARNING=UiKit.ATTENDANCE_WARNING;
     private static final int ATTENDANCE_CHECK=UiKit.ATTENDANCE_CHECK,ATTENDANCE_CROSS=UiKit.ATTENDANCE_CROSS,ATTENDANCE_PENDING=UiKit.ATTENDANCE_PENDING;
     private static final int SAVE=42,SAVE_IMAGE=44,SCAN_LESSON=46,PICK_DOWNLOAD_DIR=48,PICK_BATCH_DIR=50,PICK_SINGLE_IMAGE_DIR=52;
@@ -1135,8 +1136,7 @@ public class MainActivity extends Activity {
         accountSection("高级服务");
         LinearLayout aiCard=compactCard(),aiRow=row(),aiNames=column(); aiNames.addView(text("AI 答题",14,INK,true)); gap(aiNames,4); TextView aiSummary=text(new AiSettings(this).preview().accountStatus(),11,MUTED,false); aiSummary.setSingleLine(true); aiSummary.setEllipsize(android.text.TextUtils.TruncateAt.END); aiNames.addView(aiSummary); aiRow.addView(aiNames,new LinearLayout.LayoutParams(0,-2,1)); aiRow.addView(accountAction("配置 AI",this::openAiSettings),lp(104,44)); aiCard.addView(aiRow); addAccountCard(aiCard);
         LinearLayout taskCard=compactCard(),taskRow=row(),taskNames=column(); taskNames.addView(text("定时签到",14,INK,true)); gap(taskNames,4); TextView taskSummary=text(new YktTasks.Settings(this).configured()?"已配置":"未配置",11,MUTED,false); taskSummary.setSingleLine(true); taskSummary.setEllipsize(android.text.TextUtils.TruncateAt.END); taskNames.addView(taskSummary); taskRow.addView(taskNames,new LinearLayout.LayoutParams(0,-2,1)); taskRow.addView(accountAction("管理任务",this::openTaskSettings),lp(104,44)); taskCard.addView(taskRow); addAccountCard(taskCard);
-        accountSection("使用小提示"); LinearLayout guide=compactCard(); guideRow(guide,"01","连接账号","支持二维码、账号密码、短信及 Cookie 登录"); guideRow(guide,"02","确认签到与入课","点击查看课堂以签到入课或使用课堂ID/扫码签到入课"); guideRow(guide,"03","AI答题","配置AI答题的API接口与Key，随后可在答题时使用AI辅助分析"); guideRow(guide,"04","保存课件","支持图片版 PPTX、图片 ZIP、单页保存及动态页批量导出"); addAccountCard(guide);
-        accountSection("关于应用"); LinearLayout about=compactCard(),aboutRow=row(); aboutRow.addView(text("作者 FirmPluvia",13,INK,true),new LinearLayout.LayoutParams(0,-2,1)); aboutRow.addView(accountAction("项目主页",() -> openWeb(PROJECT_URL)),lp(88,44)); about.addView(aboutRow); addAccountCard(about);
+        accountSection("关于应用"); LinearLayout about=compactCard(),aboutRow=row(); aboutRow.addView(text("作者 FirmPluvia",13,INK,true),new LinearLayout.LayoutParams(0,-2,1)); TextView qqBtn=accountAction("QQ 群",() -> openQqGroup(QQ_GROUP_NUMBER)); qqBtn.setContentDescription("加入 QQ 群 "+QQ_GROUP_NUMBER); aboutRow.addView(qqBtn,lp(72,44)); gapW(aboutRow,8); aboutRow.addView(accountAction("项目主页",() -> openWeb(PROJECT_URL)),lp(88,44)); about.addView(aboutRow); addAccountCard(about);
         TextView foot=text("雨课堂助手 "+BuildConfig.VERSION_NAME,10,MUTED,false); foot.setGravity(Gravity.CENTER); body.addView(foot);
     }
     private void openTaskSettings() { taskController.openTaskSettings(); }
@@ -1237,6 +1237,19 @@ public class MainActivity extends Activity {
     private void openWeb(String url) {
         if(url==null||url.isEmpty()) { toast("链接暂未配置"); return; }
         try { startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)); } catch(Exception e) { toast("无法打开链接，请安装浏览器后重试"); }
+    }
+    private void openQqGroup(String groupNumber) {
+        String clean=groupNumber==null?"":groupNumber.trim();
+        if(clean.isEmpty()) { toast("群号暂未配置"); return; }
+        try {
+            Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse("mqqapi://card/show_pslcard?src_type=internal&version=1&uin="+Uri.encode(clean)+"&card_type=group&source=qrcode"));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch(Exception e) {
+            android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+            if(clipboard!=null) clipboard.setPrimaryClip(android.content.ClipData.newPlainText("QQ 群号",clean));
+            toast("未检测到 QQ，已复制群号 "+clean);
+        }
     }
 
     private UpdateInfo pendingUpdate;

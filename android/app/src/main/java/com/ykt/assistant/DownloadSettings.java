@@ -106,7 +106,7 @@ final class DownloadSettings {
     }
 
     static boolean askSingleSettings(SharedPreferences prefs) {
-        return prefs==null||prefs.getBoolean(KEY_ASK_SINGLE_SETTINGS,true);
+        return prefs==null?true:prefs.getBoolean(KEY_ASK_SINGLE_SETTINGS,true);
     }
 
     static boolean askBatchSettings(SharedPreferences prefs) {
@@ -128,7 +128,7 @@ final class DownloadSettings {
     }
 
     static boolean batchMerge(SharedPreferences prefs) {
-        return prefs==null||prefs.getBoolean(KEY_BATCH_MERGE,true);
+        return prefs==null?true:prefs.getBoolean(KEY_BATCH_MERGE,true);
     }
 
     static boolean hasBatchDefaults(SharedPreferences prefs) {

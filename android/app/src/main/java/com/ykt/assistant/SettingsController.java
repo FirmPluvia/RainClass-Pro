@@ -311,7 +311,7 @@ final class SettingsController {
         subDirInput.setTag("download-subdir-input");
         subDirInput.setContentDescription("默认下载子目录");
         subDirRow.addView(subDirInput,new LinearLayout.LayoutParams(0,UiKit.dp(a,40),1));
-        Button saveSubDir=UiKit.button(a,"保存默认子目录",true,() -> {});
+        Button saveSubDir=UiKit.button(a,"保存",true,() -> {});
         saveSubDir.setTag("download-save-subdir");
         saveSubDir.setTextSize(12);
         LinearLayout.LayoutParams saveSubLp=new LinearLayout.LayoutParams(UiKit.dp(a,112),UiKit.dp(a,40)); saveSubLp.leftMargin=UiKit.dp(a,6);
