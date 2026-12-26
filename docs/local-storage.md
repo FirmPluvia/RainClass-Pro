@@ -29,7 +29,7 @@ Cookie 与课堂凭证分开保存：Cookie 仍为内部私有目录明文，见
 
 ## 签到与入课偏好
 
-保存在应用内部 `native_preferences` 中，跨账号生效、退出账号不清除：包括“关闭入课二次确认”（默认关闭）、“特权签到”（默认关闭，开启后固定 `source=91` 且锁定自定义 `source` 输入）与自定义入课签到 `source`（默认 `21`，范围 `1～9999`）。
+保存在应用内部 `native_preferences` 中，跨账号生效、退出账号不清除：包括“关闭入课二次确认”（默认关闭）与“特权签到”（默认开启，开启时固定 `source=91`，关闭时使用 `source=21`；已移除自定义 `source` 输入）。启用特权签到时，客户端启动或进入设置页会查询 `https://ykt-privilege-checkin.bystarx.com/api/status` 展示入口一与入口二状态，当入口一明确返回不可用时自动关闭特权签到并提示。
 
 ## AI 配置
 
@@ -45,4 +45,4 @@ Cookie 与课堂凭证分开保存：Cookie 仍为内部私有目录明文，见
 
 ## 默认下载路径偏好
 
-保存在应用内部 `native_preferences` 中，跨账号生效、退出账号不清除：默认路径为 `Download/雨课堂课件`（`download_subdir`），支持自定义 `Download/` 子目录、通过系统 SAF 目录选择器持久化保存自定义目录 URI（`download_tree_uri` / `download_tree_label`），以及设置单份下载前是否每次询问位置（`download_ask_every_time`，默认关闭）。Android 10+ 默认目录通过 `MediaStore.Downloads` 写入，无需额外存储权限。
+保存在应用内部 `native_preferences` 中，跨账号生效、退出账号不清除：默认路径为 `Download/雨课堂课件`（`download_subdir`），支持自定义 `Download/` 子目录、通过系统 SAF 目录选择器持久化保存自定义目录 URI（`download_tree_uri` / `download_tree_label`）；单份下载默认每次询问设置（`download_ask_single_settings`，默认开启，默认格式 `pptx`），批量下载默认关闭每次询问（`download_ask_batch_settings`，默认关闭，默认格式 `pptx` 且默认合并为单个 ZIP `download_batch_merge=true`）。Android 10+ 默认目录通过 `MediaStore.Downloads` 写入，无需额外存储权限。
